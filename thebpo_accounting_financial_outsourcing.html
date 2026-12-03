@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheBPO | Precision Bookkeeping, Tax & Financial Outsourcing</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brandBlue: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            600: '#1d4ed8',
+                            700: '#1e40af',
+                            800: '#1e3a8a',
+                            900: '#0f172a',
+                            950: '#0a1128',
+                        },
+                        brandRed: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-slate-800 bg-slate-50 antialiased selection:bg-brandRed-600 selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-brandBlue-950 text-white text-xs sm:text-sm py-2 px-4 border-b border-brandBlue-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-envelope text-brandRed-500"></i>
+                    <a href="mailto:info@thebpo.com" class="hover:text-brandRed-400 transition">info@thebpo.com</a>
+                </span>
+                <span class="hidden sm:inline text-slate-500">|</span>
+                <span class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-phone text-brandRed-500"></i>
+                    <a href="tel:+18005550199" class="hover:text-brandRed-400 transition">+1 (800) 555-0199</a>
+                </span>
+            </div>
+            <div class="text-slate-300 font-medium">
+                <span class="inline-block w-2 h-2 rounded-full bg-brandRed-500 mr-1.5 animate-pulse"></span>
+                Tax Season Ready: Book Your Free Financial Review Today
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-brandBlue-800 flex items-center justify-center shadow-md group-hover:bg-brandBlue-900 transition">
+                        <span class="text-white font-extrabold text-xl tracking-tighter">T<span class="text-brandRed-500">.</span></span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-2xl font-extrabold tracking-tight text-brandBlue-900 leading-none">
+                            The<span class="text-brandRed-600">BPO</span>
+                        </span>
+                        <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-500 mt-0.5">Accounting & Tax</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#services" class="text-sm font-semibold text-slate-700 hover:text-brandBlue-700 transition">Services</a>
+                    <a href="#why-us" class="text-sm font-semibold text-slate-700 hover:text-brandBlue-700 transition">Why Us</a>
+                    <a href="#process" class="text-sm font-semibold text-slate-700 hover:text-brandBlue-700 transition">How It Works</a>
+                    <a href="#contact" class="text-sm font-semibold text-slate-700 hover:text-brandBlue-700 transition">Contact</a>
+                </nav>
+
+                <!-- Desktop CTA Button -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="#contact" class="px-5 py-2.5 rounded-xl bg-brandRed-600 hover:bg-brandRed-700 text-white text-sm font-semibold shadow-md shadow-brandRed-600/20 transition transform hover:-translate-y-0.5">
+                        Book Free Consultation
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-brandBlue-50 hover:text-brandBlue-700">Services</a>
+            <a href="#why-us" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-brandBlue-50 hover:text-brandBlue-700">Why Us</a>
+            <a href="#process" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-brandBlue-50 hover:text-brandBlue-700">How It Works</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-brandBlue-50 hover:text-brandBlue-700">Contact</a>
+            <div class="pt-2">
+                <a href="#contact" class="mobile-link block w-full text-center px-5 py-3 rounded-xl bg-brandRed-600 text-white font-semibold shadow-md">
+                    Book Free Consultation
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-brandBlue-950 via-brandBlue-900 to-brandBlue-800 text-white py-16 sm:py-24 lg:py-28">
+        <!-- Decorative Background Elements -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-brandRed-600/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-blue-500/15 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Hero Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-medium text-blue-100">
+                        <span class="w-2 h-2 rounded-full bg-brandRed-500"></span>
+                        Trusted Outsourced Accounting & Tax Partners
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Precision <span class="text-brandRed-500">Bookkeeping</span> & <span class="text-blue-300">Tax Solutions</span> Built for Growth.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Streamline your financial operations with <strong class="text-white">TheBPO</strong>. We handle daily bookkeeping, tax preparation, payroll, and compliance—reducing your overhead costs by up to 40% while keeping your books 100% audit-ready.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#contact" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-brandRed-600 hover:bg-brandRed-700 text-white font-bold text-base shadow-lg shadow-brandRed-600/30 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <span>Get a Free Quote</span>
+                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </a>
+                        <a href="#services" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-base backdrop-blur-sm transition flex items-center justify-center gap-2">
+                            <span>Explore Services</span>
+                        </a>
+                    </div>
+
+                    <!-- Mini Trust Badges -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs sm:text-sm text-slate-300">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-brandRed-500"></i>
+                            <span>QuickBooks & Xero Certified</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-brandRed-500"></i>
+                            <span>256-Bit Bank-Grade Security</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-brandRed-500"></i>
+                            <span>No Long-Term Lock-In</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Financial Dashboard Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl border border-slate-100 relative">
+                        <!-- Floating Red Badge -->
+                        <div class="absolute -top-4 right-6 bg-brandRed-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-md">
+                            Live Financial Health
+                        </div>
+
+                        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Monthly Overview</p>
+                                <h3 class="text-lg font-bold text-brandBlue-900">TheBPO Client Portal</h3>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-brandBlue-50 text-brandBlue-700 flex items-center justify-center">
+                                <i class="fa-solid fa-chart-line text-lg"></i>
+                            </div>
+                        </div>
+
+                        <!-- Metric Rows -->
+                        <div class="space-y-4 my-6">
+                            <!-- Metric 1 -->
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-brandBlue-100 text-brandBlue-700 flex items-center justify-center">
+                                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold text-slate-800">Bookkeeping Reconciliation</p>
+                                        <p class="text-xs text-slate-500">All bank & credit feeds synced</p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700 text-xs font-bold">100% Done</span>
+                            </div>
+
+                            <!-- Metric 2 -->
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-brandRed-100 text-brandRed-600 flex items-center justify-center">
+                                        <i class="fa-solid fa-landmark"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold text-slate-800">Tax Compliance & Filing</p>
+                                        <p class="text-xs text-slate-500">Federal, State & Sales Tax</p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-brandBlue-100 text-brandBlue-800 text-xs font-bold">Audit-Ready</span>
+                            </div>
+
+                            <!-- Savings Progress Bar -->
+                            <div class="p-4 rounded-xl bg-brandBlue-900 text-white">
+                                <div class="flex justify-between items-center text-xs font-semibold mb-2">
+                                    <span class="text-blue-200">Operational Cost Savings</span>
+                                    <span class="text-brandRed-400 font-bold text-sm">+42% Saved</span>
+                                </div>
+                                <div class="w-full bg-brandBlue-950 rounded-full h-2.5">
+                                    <div class="bg-gradient-to-r from-blue-400 to-brandRed-500 h-2.5 rounded-full" style="width: 82%"></div>
+                                </div>
+                                <p class="text-[11px] text-slate-300 mt-2">Compared to hiring an in-house accounting department</p>
+                            </div>
+                        </div>
+
+                        <a href="#contact" class="block w-full text-center py-3 rounded-xl bg-brandBlue-50 hover:bg-brandBlue-100 text-brandBlue-800 font-bold text-sm transition">
+                            Schedule Your Free Discovery Call &rarr;
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Stats / Trust Bar -->
+    <section class="bg-white border-b border-slate-200 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 text-center">
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-brandBlue-800">99.9%</div>
+                    <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Reconciliation Accuracy</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-brandRed-600">500+</div>
+                    <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Global Businesses Served</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-brandBlue-800">40%</div>
+                    <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Average Cost Reduction</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-brandRed-600">24/7</div>
+                    <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Dedicated Support & Reporting</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comprehensive Services Section -->
+    <section id="services" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-brandRed-50 text-brandRed-600 text-xs font-bold uppercase tracking-wider mb-3">
+                    Our Core Capabilities
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brandBlue-950 tracking-tight">
+                    Complete Accounting, Tax & Back-Office Services
+                </h2>
+                <p class="mt-4 text-slate-600 text-base sm:text-lg">
+                    From daily ledger entries to complex corporate tax filings, <span class="font-semibold text-brandBlue-800">TheBPO</span> delivers end-to-end financial management tailored to your business.
+                </p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Service 1: Bookkeeping & Accounting -->
+                <div class="bg-white rounded-2xl p-7 shadow-sm hover:shadow-xl border border-slate-200/80 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brandBlue-50 text-brandBlue-700 group-hover:bg-brandBlue-700 group-hover:text-white flex items-center justify-center text-2xl transition mb-6">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-brandBlue-950 mb-3">Bookkeeping & Accounting</h3>
+                        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                            Accurate, real-time tracking of every transaction so you always have a clear picture of your financial position.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-700 mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandRed-600 mt-1"></i>
+                                <span>Daily & monthly general ledger maintenance</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandRed-600 mt-1"></i>
+                                <span>Bank & credit card statement reconciliation</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandRed-600 mt-1"></i>
+                                <span>QuickBooks Online & Xero setup & migration</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandRed-600 mt-1"></i>
+                                <span>Monthly P&L, Balance Sheet & Cash Flow reports</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-sm font-bold text-brandBlue-700 group-hover:text-brandRed-600 transition">
+                        <span>Request Bookkeeping Quote</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2: Tax Preparation & Filing -->
+                <div class="bg-white rounded-2xl p-7 shadow-sm hover:shadow-xl border border-slate-200/80 transition duration-300 flex flex-col justify-between group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-brandRed-600 text-white text-[10px] font-bold uppercase px-3 py-1 rounded-bl-xl">
+                        Most Popular
+                    </div>
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brandRed-50 text-brandRed-600 group-hover:bg-brandRed-600 group-hover:text-white flex items-center justify-center text-2xl transition mb-6">
+                            <i class="fa-solid fa-file-invoice"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-brandBlue-950 mb-3">Tax Preparation & Filing</h3>
+                        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                            Proactive tax planning and compliant filing to maximize deductions and eliminate penalties or late fees.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-700 mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandBlue-700 mt-1"></i>
+                                <span>Federal, State & Local corporate tax returns</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandBlue-700 mt-1"></i>
+                                <span>LLC, S-Corp, C-Corp & Partnership filings</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandBlue-700 mt-1"></i>
+                                <span>Quarterly estimated taxes & Sales Tax filing</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandBlue-700 mt-1"></i>
+                                <span>Year-round tax strategy & deduction optimization</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-sm font-bold text-brandRed-600 group-hover:text-brandBlue-800 transition">
+                        <span>Consult a Tax Specialist</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3: Payroll Management -->
+                <div class="bg-white rounded-2xl p-7 shadow-sm hover:shadow-xl border border-slate-200/80 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brandBlue-50 text-brandBlue-700 group-hover:bg-brandBlue-700 group-hover:text-white flex items-center justify-center text-2xl transition mb-6">
+                            <i class="fa-solid fa-users-gear"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-brandBlue-950 mb-3">Payroll Management</h3>
+                        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                            Seamless, on-time employee and contractor payments with complete statutory tax withholding compliance.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-700 mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandRed-600 mt-1"></i>
+                                <span>Weekly, bi-weekly & monthly payroll runs</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandRed-600 mt-1"></i>
+                                <span>W-2, W-4, and 1099 contractor compliance</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandRed-600 mt-1"></i>
+                                <span>Payroll tax deposits & quarterly filings (941)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandRed-600 mt-1"></i>
+                                <span>PTO, benefits & deduction tracking (Gusto/ADP)</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-sm font-bold text-brandBlue-700 group-hover:text-brandRed-600 transition">
+                        <span>Streamline Your Payroll</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Service 4: Accounts Payable & Receivable -->
+                <div class="bg-white rounded-2xl p-7 shadow-sm hover:shadow-xl border border-slate-200/80 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brandRed-50 text-brandRed-600 group-hover:bg-brandRed-600 group-hover:text-white flex items-center justify-center text-2xl transition mb-6">
+                            <i class="fa-solid fa-money-bill-transfer"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-brandBlue-950 mb-3">Accounts Payable & Receivable</h3>
+                        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                            Accelerate incoming cash flow and maintain strong vendor relationships with organized billing workflows.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-700 mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandBlue-700 mt-1"></i>
+                                <span>Customer invoicing & automated payment reminders</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandBlue-700 mt-1"></i>
+                                <span>Vendor bill processing, verification & scheduling</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandBlue-700 mt-1"></i>
+                                <span>AR/AP aging reports & collections support</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandBlue-700 mt-1"></i>
+                                <span>Expense categorization & receipt management</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-sm font-bold text-brandRed-600 group-hover:text-brandBlue-800 transition">
+                        <span>Optimize Cash Flow</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Service 5: Virtual CFO & Financial Advisory -->
+                <div class="bg-white rounded-2xl p-7 shadow-sm hover:shadow-xl border border-slate-200/80 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brandBlue-50 text-brandBlue-700 group-hover:bg-brandBlue-700 group-hover:text-white flex items-center justify-center text-2xl transition mb-6">
+                            <i class="fa-solid fa-chess-queen"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-brandBlue-950 mb-3">Virtual CFO & Advisory</h3>
+                        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                            Executive-level financial insights and strategic forecasting without the full-time executive salary.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-700 mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandRed-600 mt-1"></i>
+                                <span>Annual budgeting & 12-month cash flow forecasting</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandRed-600 mt-1"></i>
+                                <span>Profitability & unit economics analysis</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandRed-600 mt-1"></i>
+                                <span>KPI dashboards & board-ready financial decks</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandRed-600 mt-1"></i>
+                                <span>Capital raising & loan readiness documentation</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-sm font-bold text-brandBlue-700 group-hover:text-brandRed-600 transition">
+                        <span>Hire a Virtual CFO</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Service 6: Catch-Up & Audit Support -->
+                <div class="bg-white rounded-2xl p-7 shadow-sm hover:shadow-xl border border-slate-200/80 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brandRed-50 text-brandRed-600 group-hover:bg-brandRed-600 group-hover:text-white flex items-center justify-center text-2xl transition mb-6">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-brandBlue-950 mb-3">Catch-Up & Audit Support</h3>
+                        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                            Fallen behind on your books? We clean up months or years of backlog and prepare audit-proof records.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-700 mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandBlue-700 mt-1"></i>
+                                <span>Historical ledger cleanup & error correction</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandBlue-700 mt-1"></i>
+                                <span>Multi-year catch-up bookkeeping & tax filing</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandBlue-700 mt-1"></i>
+                                <span>IRS & state audit documentation preparation</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brandBlue-700 mt-1"></i>
+                                <span>Internal controls & compliance gap review</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-sm font-bold text-brandRed-600 group-hover:text-brandBlue-800 transition">
+                        <span>Fix My Books Today</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose TheBPO Section -->
+    <section id="why-us" class="py-20 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-brandBlue-50 text-brandBlue-700 text-xs font-bold uppercase tracking-wider">
+                        Why Choose TheBPO
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-brandBlue-950 tracking-tight">
+                        Enterprise-Grade Accounting Without the Overhead
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        We combine certified accounting specialists, automated cloud workflows, and strict security protocols so you can focus on scaling your business while we safeguard your numbers.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-brandRed-100 text-brandRed-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brandBlue-950 text-base">Dedicated Account Team</h4>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Work directly with a dedicated bookkeeper and senior tax reviewer who know your business inside out.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-brandBlue-100 text-brandBlue-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-lock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brandBlue-950 text-base">Strict Data Confidentiality</h4>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">NDA-protected staff, encrypted cloud portals, and SOC-compliant security standards.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-brandBlue-100 text-brandBlue-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-cloud"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brandBlue-950 text-base">Cloud Software Mastery</h4>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Seamless integration with QuickBooks, Xero, NetSuite, Sage, Gusto, ADP, and Stripe.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-brandRed-100 text-brandRed-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brandBlue-950 text-base">Scalable BPO Model</h4>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Easily scale services up or down as transaction volume grows—no hiring or training hassles.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side Process Card -->
+                <div id="process" class="lg:col-span-6">
+                    <div class="bg-brandBlue-950 text-white rounded-3xl p-8 sm:p-10 shadow-xl relative overflow-hidden">
+                        <div class="absolute -bottom-16 -right-16 w-64 h-64 rounded-full bg-brandRed-600/20 blur-2xl pointer-events-none"></div>
+                        <h3 class="text-2xl font-bold mb-2">How Onboarding Works</h3>
+                        <p class="text-sm text-blue-200 mb-8">Get up and running with TheBPO in 3 simple steps.</p>
+
+                        <div class="space-y-6 relative z-10">
+                            <div class="flex gap-4">
+                                <div class="w-10 h-10 rounded-full bg-brandRed-600 text-white font-extrabold flex items-center justify-center shrink-0 shadow-md">
+                                    1
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-white">Free Consultation & Health Check</h4>
+                                    <p class="text-sm text-slate-300 mt-1">We review your current bookkeeping setup, tax obligations, and pain points to build a custom scope.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4">
+                                <div class="w-10 h-10 rounded-full bg-brandBlue-700 border border-blue-400 text-white font-extrabold flex items-center justify-center shrink-0">
+                                    2
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-white">Secure Cloud Integration</h4>
+                                    <p class="text-sm text-slate-300 mt-1">We connect read-only bank feeds and your accounting software (QuickBooks/Xero) with zero disruption.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4">
+                                <div class="w-10 h-10 rounded-full bg-brandRed-600 text-white font-extrabold flex items-center justify-center shrink-0 shadow-md">
+                                    3
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-white">Monthly Reports & Tax Peace of Mind</h4>
+                                    <p class="text-sm text-slate-300 mt-1">Receive accurate financial statements on schedule every month and stay 100% ready for tax season.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Free Quote Section -->
+    <section id="contact" class="py-20 bg-slate-100 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-brandRed-100 text-brandRed-700 text-xs font-bold uppercase tracking-wider mb-3">
+                    Get In Touch
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brandBlue-950 tracking-tight">
+                    Ready to Simplify Your Accounting & Taxes?
+                </h2>
+                <p class="mt-3 text-slate-600 text-base">
+                    Contact <strong class="text-brandBlue-900">TheBPO</strong> today for a free, no-obligation consultation and customized pricing quote.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Left Contact Info Card -->
+                <div class="lg:col-span-5 bg-brandBlue-900 text-white rounded-3xl p-8 sm:p-10 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-2">Contact Information</h3>
+                        <p class="text-blue-200 text-sm mb-8">
+                            Reach out directly via phone, email, or fill out the form and an accounting specialist will respond within 2 business hours.
+                        </p>
+
+                        <div class="space-y-6">
+                            <!-- Phone -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-brandRed-600 text-white flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-semibold uppercase tracking-wider text-blue-300">Call Us Directly</p>
+                                    <a href="tel:+18005550199" class="text-lg font-bold hover:text-brandRed-400 transition">+1 (800) 555-0199</a>
+                                    <p class="text-xs text-slate-300 mt-0.5">Mon – Fri: 8:00 AM – 7:00 PM EST</p>
+                                </div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-brandBlue-800 border border-blue-700 text-brandRed-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-semibold uppercase tracking-wider text-blue-300">Email Inquiries</p>
+                                    <a href="mailto:info@thebpo.com" class="text-lg font-bold hover:text-brandRed-400 transition">info@thebpo.com</a>
+                                    <p class="text-xs text-slate-300 mt-0.5">quotes@thebpo.com</p>
+                                </div>
+                            </div>
+
+                            <!-- Office Address -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-brandBlue-800 border border-blue-700 text-brandRed-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-semibold uppercase tracking-wider text-blue-300">Corporate Office</p>
+                                    <p class="text-base font-bold">450 Lexington Ave, Suite 1400</p>
+                                    <p class="text-xs text-slate-300 mt-0.5">New York, NY 10017, United States</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="pt-8 mt-8 border-t border-brandBlue-800 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-blue-200 uppercase tracking-wider">Connect With Us</span>
+                        <div class="flex items-center gap-3">
+                            <a href="#contact" aria-label="LinkedIn" class="w-9 h-9 rounded-lg bg-brandBlue-800 hover:bg-brandRed-600 flex items-center justify-center transition">
+                                <i class="fa-brands fa-linkedin-in text-sm"></i>
+                            </a>
+                            <a href="#contact" aria-label="Twitter" class="w-9 h-9 rounded-lg bg-brandBlue-800 hover:bg-brandRed-600 flex items-center justify-center transition">
+                                <i class="fa-brands fa-x-twitter text-sm"></i>
+                            </a>
+                            <a href="#contact" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-brandBlue-800 hover:bg-brandRed-600 flex items-center justify-center transition">
+                                <i class="fa-brands fa-facebook-f text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Quote Form -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-200">
+                    <h3 class="text-2xl font-bold text-brandBlue-950 mb-2">Request a Free Consultation</h3>
+                    <p class="text-sm text-slate-600 mb-6">Tell us a bit about your business and the services you need.</p>
+
+                    <!-- Confirmation Message Box (Hidden by Default) -->
+                    <div id="form-success-box" class="hidden mb-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-emerald-600 text-xl mt-0.5"></i>
+                            <div>
+                                <h4 class="font-bold text-base">Thank You! Your Request Has Been Received.</h4>
+                                <p class="text-sm text-emerald-800 mt-1">
+                                    A senior accounting advisor at <strong>TheBPO</strong> will review your inquiry and reach out shortly via email or phone.
+                                </p>
+                                <button type="button" id="reset-form-btn" class="mt-3 text-xs font-bold underline text-emerald-700 hover:text-emerald-900">
+                                    Submit another inquiry
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="consultation-form" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="fullName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Full Name *</label>
+                                <input type="text" id="fullName" name="fullName" required placeholder="John Doe"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue-700 focus:border-transparent transition">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Business Email *</label>
+                                <input type="email" id="email" name="email" required placeholder="john@company.com"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue-700 focus:border-transparent transition">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="+1 (555) 234-5678"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue-700 focus:border-transparent transition">
+                            </div>
+                            <div>
+                                <label for="service" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Service Needed *</label>
+                                <select id="service" name="service" required
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brandBlue-700 focus:border-transparent transition">
+                                    <option value="Bookkeeping & Accounting">Bookkeeping & Monthly Accounting</option>
+                                    <option value="Tax Preparation & Filing">Tax Preparation & Filing</option>
+                                    <option value="Payroll Management">Payroll Management</option>
+                                    <option value="Accounts Payable & Receivable">Accounts Payable & Receivable</option>
+                                    <option value="Virtual CFO & Advisory">Virtual CFO & Financial Advisory</option>
+                                    <option value="Catch-Up & Audit Support">Catch-Up Bookkeeping & Cleanup</option>
+                                    <option value="Full-Service Package">Complete Accounting + Tax Package</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Business Details / Message</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Tell us about your industry, monthly transaction volume, or upcoming tax deadlines..."
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue-700 focus:border-transparent transition"></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full py-4 px-6 rounded-xl bg-brandRed-600 hover:bg-brandRed-700 text-white font-bold text-base shadow-lg shadow-brandRed-600/25 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <span>Get My Free Quote & Consultation</span>
+                            <i class="fa-solid fa-paper-plane text-sm"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brandBlue-950 text-slate-300 pt-16 pb-10 border-t border-brandBlue-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-brandBlue-900">
+                
+                <!-- Brand Column -->
+                <div class="space-y-4">
+                    <a href="#" class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-brandBlue-800 flex items-center justify-center">
+                            <span class="text-white font-extrabold text-lg">T<span class="text-brandRed-500">.</span></span>
+                        </div>
+                        <span class="text-2xl font-extrabold tracking-tight text-white">
+                            The<span class="text-brandRed-500">BPO</span>
+                        </span>
+                    </a>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Your trusted partner for outsourced bookkeeping, tax preparation, payroll, and strategic financial management.
+                    </p>
+                </div>
+
+                <!-- Services Links -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Core Services</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#services" class="hover:text-brandRed-400 transition">Bookkeeping & Accounting</a></li>
+                        <li><a href="#services" class="hover:text-brandRed-400 transition">Tax Preparation & Filing</a></li>
+                        <li><a href="#services" class="hover:text-brandRed-400 transition">Payroll Management</a></li>
+                        <li><a href="#services" class="hover:text-brandRed-400 transition">Accounts Payable & Receivable</a></li>
+                        <li><a href="#services" class="hover:text-brandRed-400 transition">Virtual CFO Advisory</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company Links -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#why-us" class="hover:text-brandRed-400 transition">Why Choose TheBPO</a></li>
+                        <li><a href="#process" class="hover:text-brandRed-400 transition">How It Works</a></li>
+                        <li><a href="#contact" class="hover:text-brandRed-400 transition">Request a Free Quote</a></li>
+                        <li><a href="#contact" class="hover:text-brandRed-400 transition">Data Security & Privacy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Direct Contact -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Contact Us</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-phone text-brandRed-500"></i>
+                            <a href="tel:+18005550199" class="hover:text-white transition">+1 (800) 555-0199</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-envelope text-brandRed-500"></i>
+                            <a href="mailto:info@thebpo.com" class="hover:text-white transition">info@thebpo.com</a>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-brandRed-500 mt-1"></i>
+                            <span>450 Lexington Ave, Suite 1400, New York, NY 10017</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+                <p>&copy; <span id="current-year"></span> TheBPO Accounting & Financial Outsourcing. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#contact" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#contact" class="hover:text-white transition">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set dynamic year in footer
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+
+            // Mobile Menu Toggle Logic
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // Interactive Consultation Form Handling
+            const consultationForm = document.getElementById('consultation-form');
+            const successBox = document.getElementById('form-success-box');
+            const resetFormBtn = document.getElementById('reset-form-btn');
+
+            if (consultationForm && successBox) {
+                consultationForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    // Hide form and display confirmation state
+                    consultationForm.classList.add('hidden');
+                    successBox.classList.remove('hidden');
+                });
+            }
+
+            if (resetFormBtn && consultationForm && successBox) {
+                resetFormBtn.addEventListener('click', () => {
+                    consultationForm.reset();
+                    successBox.classList.add('hidden');
+                    consultationForm.classList.remove('hidden');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
